@@ -2,10 +2,9 @@
   "manifest_version": 3,
   "name": "Dusk: Dark Mode",
   "short_name": "Dusk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Dark mode for every site, with per-site overrides. Also darkens Google Docs, Sheets and Slides.",
   "permissions": ["storage", "activeTab"],
-  "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup.html",
     "default_title": "Dusk",
@@ -23,12 +22,6 @@
     "128": "icons/icon128.png"
   },
   "options_page": "options.html",
-  "commands": {
-    "toggle-site": {
-      "suggested_key": { "default": "Alt+Shift+D" },
-      "description": "Toggle dark mode on the current site"
-    }
-  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

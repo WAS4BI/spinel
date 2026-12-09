@@ -41,17 +41,15 @@ Pages that were already open before installing need a reload once.
 The popup shows the current site and:
 
 - **Dark Mode**: the global switch. On means every site is dark unless it has an override.
-- **Override this site**: gives this site its own setting, ignoring the global switch.
-  When it's on, pick **Off**, **Dark** or **Invert** for the site.
-- A line that says what applies, for example "This site uses its own setting (overrides global)".
+- **This site**: **Auto** follows the Dark Mode switch. **Off**, **Dark** or **Invert** give
+  the site its own setting (an override), ignoring the global switch.
+- On pages Chrome doesn't let extensions change (`chrome://` pages, the Web Store), a short note
+  saying so.
 - On `docs.google.com`: **Grayscale text in Docs** (see below).
 
 Changes apply right away to every open tab of that site, without reloading.
 
-**Alt+Shift+D** toggles the current site: if it's dark now it gets an "Off" override,
-otherwise a "Dark" override. Change the key at `chrome://extensions/shortcuts`.
-
-The **Sites** link (or the extension's Options) lists all overrides with a Remove button.
+The gear button (or the extension's Options) lists all overrides with a Remove button.
 
 Settings are stored with `chrome.storage.sync`, so they follow your Chrome profile.
 
@@ -107,8 +105,8 @@ stays a photo); text slides on a white background come out dark.
 ## Permissions
 
 - `storage`: save the global switch and per-site overrides.
-- `activeTab`: let the popup and the shortcut read the current tab's address, to know which
-  site they're changing.
+- `activeTab`: let the popup read the current tab's address, to know which site it's
+  changing.
 - Content script on all sites: needed to apply dark mode to any page you visit.
 
 Dusk doesn't collect, send or store any browsing data outside your own Chrome profile.
@@ -116,7 +114,7 @@ Dusk doesn't collect, send or store any browsing data outside your own Chrome pr
 ## Testing
 
 `tests/` has a Playwright script that loads the extension into Playwright's own Chromium (not
-your Chrome), takes before/after screenshots and checks the popup, overrides and shortcut.
+your Chrome), takes before/after screenshots and checks the popup and overrides.
 
 ```sh
 cd tests

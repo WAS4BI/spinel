@@ -1,6 +1,6 @@
 // Dusk content script. Runs at document_start in the top frame of every page.
 // It decides the mode for this host, injects one <style> element and keeps it in
-// sync with storage, so changes from the popup or the shortcut apply live.
+// sync with storage, so changes from the popup apply live.
 (() => {
   if (window.__duskLoaded) return;
   window.__duskLoaded = true;
@@ -287,20 +287,6 @@ html { background-color: #fff; }
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "sync" && (changes.enabled || changes.sites || changes.docsGrayText)) refresh();
-  });
-
-  chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
-    if (msg && msg.type === "dusk-status") {
-      reply({
-        host,
-        key,
-        mode: state.mode,
-        source: state.source,
-        applied: state.applied,
-        pageIsDark: state.pageIsDark,
-        googleEditor: IS_GOOGLE_EDITOR,
-      });
-    }
   });
 
   // The style element can get dropped when a site rewrites <head> or <html>.

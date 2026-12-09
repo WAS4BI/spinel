@@ -7,24 +7,24 @@
 </head>
 <body>
   <header>
-    <img src="icons/icon32.png" alt="" width="20" height="20">
+    <svg class="logo" width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
     <span class="brand">Dusk</span>
-    <a id="options" class="link" href="options.html" target="_blank">Sites</a>
+    <a id="options" class="gear" href="options.html" target="_blank" aria-label="Site settings" title="Site settings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+    </a>
   </header>
 
-  <div id="host" class="host">this page</div>
+  <div class="host"><span id="host">this page</span></div>
 
   <label class="row">
     <span>Dark Mode</span>
     <input type="checkbox" id="global" class="switch">
   </label>
 
-  <label class="row">
-    <span>Override this site</span>
-    <input type="checkbox" id="override" class="switch">
-  </label>
-
-  <div id="modes" class="segmented" role="radiogroup" aria-label="Mode for this site" hidden>
+  <div class="label" id="siteLabel">This site</div>
+  <div id="modes" class="segmented" role="radiogroup" aria-labelledby="siteLabel" data-mode="auto">
+    <div class="pill" aria-hidden="true"></div>
+    <button type="button" data-mode="auto" role="radio">Auto</button>
     <button type="button" data-mode="off" role="radio">Off</button>
     <button type="button" data-mode="dark" role="radio">Dark</button>
     <button type="button" data-mode="invert" role="radio">Invert</button>
@@ -35,8 +35,7 @@
     <input type="checkbox" id="grayText" class="switch">
   </label>
 
-  <p id="status" class="status"></p>
-  <p class="hint">Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> toggles this site</p>
+  <p id="status" class="status" hidden></p>
 
   <script src="common.js"></script>
   <script src="popup.js"></script>

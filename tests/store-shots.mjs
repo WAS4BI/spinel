@@ -6,6 +6,7 @@ import { mkdirSync, mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { extPage } from "./ext.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "store", "screenshots");
@@ -21,11 +22,9 @@ const ctx = await chromium.launchPersistentContext(profile, {
   locale: "en-US",
   args: ["--lang=en-US", `--disable-extensions-except=${root}`, `--load-extension=${root}`],
 });
-let [sw] = ctx.serviceWorkers();
-if (!sw) sw = await ctx.waitForEvent("serviceworker");
-const extId = new URL(sw.url()).host;
-const set = (s) => sw.evaluate((s) => chrome.storage.sync.set(s), s);
-await sw.evaluate(async () => { await chrome.storage.sync.clear(); await chrome.storage.local.clear(); });
+const { id: extId, page: ext } = await extPage(ctx);
+const set = (s) => ext.evaluate((s) => chrome.storage.sync.set(s), s);
+await ext.evaluate(async () => { await chrome.storage.sync.clear(); await chrome.storage.local.clear(); });
 
 async function shot(name, url, { wait = 2500, settings = { enabled: true, sites: {} }, after } = {}) {
   await set(settings);

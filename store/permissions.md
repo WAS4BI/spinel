@@ -7,7 +7,7 @@ A local cache remembers which sites were found to be already dark, to avoid a fl
 next visit. Nothing leaves the browser.
 
 **activeTab**
-When the user opens the popup or presses the shortcut, Dusk reads the current tab's address
+When the user opens the popup, Dusk reads the current tab's address
 to know which site the override applies to. It doesn't read page content through this
 permission and doesn't access other tabs.
 

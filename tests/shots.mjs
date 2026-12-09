@@ -7,6 +7,7 @@ import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { extPage } from "./ext.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const shots = path.join(root, "test-shots");
@@ -61,16 +62,13 @@ const ctx = await chromium.launchPersistentContext(profile, {
   args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
 });
 
-let [sw] = ctx.serviceWorkers();
-if (!sw) sw = await ctx.waitForEvent("serviceworker");
-const extId = new URL(sw.url()).host;
+const { id: extId, page: ext } = await extPage(ctx);
 console.log("extension id", extId);
-// Service worker errors are reported through its console.
-sw.on("console", (m) => m.type() === "error" && errors.push(`sw: ${m.text()}`));
+watch(ext, "ext page");
 
-const setSettings = (s) => sw.evaluate((s) => chrome.storage.sync.set(s), s);
+const setSettings = (s) => ext.evaluate((s) => chrome.storage.sync.set(s), s);
 const clearAll = () =>
-  sw.evaluate(async () => {
+  ext.evaluate(async () => {
     await chrome.storage.sync.clear();
     await chrome.storage.local.clear();
   });
@@ -123,7 +121,7 @@ for (const site of SITES) {
   await page.close();
 }
 
-// ---- per-site override + popup + global off -----------------------------------
+// ---- "This site" control (Auto/Off/Dark/Invert) + popup + global off ------------
 if (!only.length || only.includes("override")) {
   await clearAll();
   await setSettings({ enabled: true, sites: {} });
@@ -131,42 +129,56 @@ if (!only.length || only.includes("override")) {
   const other = await open("https://www.mozilla.org/en-US/about/");
   const popup = await ctx.newPage();
   watch(popup, "popup");
-  await popup.setViewportSize({ width: 300, height: 300 });
+  await popup.setViewportSize({ width: 300, height: 260 });
   await popup.goto(`chrome-extension://${extId}/popup.html?host=en.wikipedia.org`);
   await popup.waitForTimeout(300);
-  await popup.screenshot({ path: path.join(shots, "popup-global.png") });
+  await popup.screenshot({ path: path.join(shots, "popup-default.png") });
 
+  const stored = () => ext.evaluate(async () => (await chrome.storage.sync.get("sites")).sites || {});
+  // Popup state: selected button, pill under it, status line hidden.
+  const ui = () =>
+    popup.evaluate(() => {
+      const sel = document.querySelector('#modes button[aria-checked="true"]');
+      const p = document.querySelector("#modes .pill").getBoundingClientRect();
+      const b = sel.getBoundingClientRect();
+      return {
+        selected: sel.dataset.mode,
+        pillOnSelected: Math.abs(p.left - b.left) < 1 && Math.abs(p.width - b.width) < 1,
+        statusHidden: document.getElementById("status").hidden,
+      };
+    });
   const log = async (step) => {
-    const r = { step, wiki: await duskAttr(wiki), other: await duskAttr(other) };
+    const r = { step, wiki: await duskAttr(wiki), other: await duskAttr(other), stored: (await stored())["en.wikipedia.org"] ?? null, ...(await ui()) };
     results.push(r);
     console.log(step, r);
   };
-  await log("global on");
+  await log("global on, auto");
 
-  await popup.click("label.row:has(#override)"); // override on -> flips current (dark) to off
+  for (const mode of ["off", "invert", "dark", "auto"]) {
+    await popup.click(`#modes button[data-mode="${mode}"]`);
+    await popup.waitForTimeout(600);
+    await log(`this site: ${mode}`);
+    await popup.screenshot({ path: path.join(shots, `popup-site-${mode}.png`) });
+    if (mode !== "auto") await wiki.screenshot({ path: path.join(shots, `site-wiki-${mode}.png`) });
+  }
+  await other.screenshot({ path: path.join(shots, "site-other-still-dark.png") });
+
+  await popup.click('#modes button[data-mode="dark"]');
   await popup.waitForTimeout(600);
-  await log("override on (flip to off)");
-  await popup.screenshot({ path: path.join(shots, "popup-override.png") });
-  await wiki.screenshot({ path: path.join(shots, "override-wiki-off.png") });
-  await other.screenshot({ path: path.join(shots, "override-other-still-dark.png") });
-
-  await popup.click('button[data-mode="invert"]');
-  await popup.waitForTimeout(600);
-  await log("override invert");
-  await wiki.screenshot({ path: path.join(shots, "override-wiki-invert.png") });
-
-  await popup.click('button[data-mode="dark"]');
-  await popup.waitForTimeout(600);
-  await log("override dark");
-
   await popup.click("label.row:has(#global)"); // global off
   await popup.waitForTimeout(600);
-  await log("global off, wiki override dark");
+  await log("global off, wiki dark");
   await popup.screenshot({ path: path.join(shots, "popup-global-off.png") });
   await wiki.screenshot({ path: path.join(shots, "globaloff-wiki-override-dark.png") });
   await other.screenshot({ path: path.join(shots, "globaloff-other-off.png") });
 
+  await popup.click('#modes button[data-mode="auto"]');
+  await popup.waitForTimeout(600);
+  await log("global off, wiki auto");
+
   // Options page lists the override.
+  await popup.click('#modes button[data-mode="invert"]');
+  await popup.waitForTimeout(600);
   const opts = await ctx.newPage();
   watch(opts, "options");
   await opts.goto(`chrome-extension://${extId}/options.html`);
@@ -174,25 +186,45 @@ if (!only.length || only.includes("override")) {
   await opts.screenshot({ path: path.join(shots, "options.png") });
   await opts.click("button.remove");
   await opts.waitForTimeout(600);
-  await log("override removed (global still off)");
+  await log("override removed on options page");
 
-  // Keyboard shortcut handler (Alt+Shift+D). Playwright can't press browser-level
-  // extension shortcuts, so call the same function the command listener calls.
-  await setSettings({ enabled: true, sites: {} });
-  await wiki.waitForTimeout(500);
-  await wiki.bringToFront();
-  const toggle = () =>
-    sw.evaluate(async (url) => {
-      const [t] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-      await toggleSite({ id: t.id, url });
-    }, wiki.url());
-  await log("shortcut: before");
-  await toggle();
-  await wiki.waitForTimeout(600);
-  await log("shortcut: pressed once");
-  await toggle();
-  await wiki.waitForTimeout(600);
-  await log("shortcut: pressed twice");
+  // The gear opens the options page.
+  const [tab] = await Promise.all([ctx.waitForEvent("page"), popup.click("#options")]);
+  await tab.waitForLoadState();
+  results.push({ step: "gear opens", url: tab.url().replace(/^chrome-extension:\/\/[^/]+/, "") });
+  console.log("gear opens", tab.url());
+  await tab.close();
+  await popup.hover("#options");
+  await popup.waitForTimeout(400);
+  await popup.screenshot({ path: path.join(shots, "popup-gear-hover.png") });
+
+  // A page Chrome blocks: opened without ?host the popup looks at its own tab.
+  const blocked = await ctx.newPage();
+  watch(blocked, "popup blocked");
+  await blocked.setViewportSize({ width: 300, height: 260 });
+  await blocked.goto(`chrome-extension://${extId}/popup.html`);
+  await blocked.waitForTimeout(300);
+  const note = await blocked.evaluate(() => {
+    const s = document.getElementById("status");
+    return s.hidden ? null : s.textContent;
+  });
+  results.push({ step: "popup blocked page", note });
+  console.log("popup blocked page", note);
+  await blocked.screenshot({ path: path.join(shots, "popup-blocked.png") });
+
+  // Long host: ellipsis at rest, scrolls on hover.
+  const long = await ctx.newPage();
+  watch(long, "popup long host");
+  await long.setViewportSize({ width: 300, height: 260 });
+  await long.goto(`chrome-extension://${extId}/popup.html?host=a-really-long-subdomain-name.internal.example.com`);
+  await long.waitForTimeout(300);
+  await long.screenshot({ path: path.join(shots, "popup-long-host.png") });
+  await long.hover(".host");
+  await long.waitForTimeout(3000);
+  const shift = await long.evaluate(() => new DOMMatrix(getComputedStyle(document.getElementById("host")).transform).m41);
+  results.push({ step: "popup long host hover", shiftPx: Math.round(shift) });
+  console.log("popup long host hover", shift);
+  await long.screenshot({ path: path.join(shots, "popup-long-host-hover.png") });
 }
 
 // ---- first paint: the style must be in before the page finishes parsing ----------

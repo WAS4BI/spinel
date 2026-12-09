@@ -14,14 +14,13 @@ Dark mode for every site with per-site overrides. Also darkens Google Docs, Shee
 Dusk turns the web dark, and lets you decide site by site.
 
 - One switch for dark mode everywhere.
-- "Override this site" gives any site its own setting: Off, Dark or Invert.
+- "This site" picks Auto, Off, Dark or Invert for each site. Auto follows the global switch.
 - Pages that are already dark are detected and left alone.
 - Photos and videos keep their real colors.
 - No white flash while pages load.
 - Works on Google Docs, Sheets and Slides: the document itself goes dark (black page,
   white text, dim gridlines), not just the toolbar. Pictures in your documents keep their
   colors, and an optional fix keeps text in Sheets sharp instead of color-fringed.
-- Alt+Shift+D toggles the current site.
 - Changes apply instantly to open tabs, no reload.
 - Settings sync with your Chrome profile.
 
@@ -38,7 +37,7 @@ Like Dusk? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 ## Screenshots (1280x800, in store/screenshots, made by tests/store-shots.mjs)
 
 1. A Wikipedia article in Dark with its photo in natural colors.
-2. The popup over a site with "Override this site" on and the mode picker showing.
+2. The popup over a site, with "This site" set to Dark.
 3. Google Sheets dark: black cells, white text, dim gridlines.
 4. Google Docs dark with an image in the document.
 5. Options page listing site overrides.

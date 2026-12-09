@@ -1,21 +1,18 @@
-// Popup: global switch, per-site override, and a line saying what applies.
+// Popup: global switch and the mode for this site (Auto means no override).
 // For testing it can be opened as a tab with ?host=example.com (no active-tab lookup then).
 (async () => {
   const $ = (id) => document.getElementById(id);
   const globalSw = $("global");
-  const overrideSw = $("override");
   const modes = $("modes");
   const statusEl = $("status");
   const grayRow = $("grayRow");
   const graySw = $("grayText");
 
   let host = new URLSearchParams(location.search).get("host");
-  let tabId = null;
   let supported = true;
 
   if (!host) {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    tabId = tab ? tab.id : null;
     try {
       const url = new URL(tab.url);
       supported = /^(https?|file):$/.test(url.protocol);
@@ -27,46 +24,27 @@
   const key = DUSK.hostKey(host);
   $("host").textContent = supported ? key || "local file" : "this page";
 
-  async function pageStatus() {
-    if (tabId === null) return null;
-    try {
-      return await chrome.tabs.sendMessage(tabId, { type: "dusk-status" });
-    } catch (_) {
-      return null;
-    }
-  }
-
   async function render() {
     const settings = await DUSK.load();
-    const site = settings.sites[key];
+    const mode = settings.sites[key] || "auto";
     globalSw.checked = settings.enabled;
     grayRow.hidden = key !== "docs.google.com";
     graySw.checked = settings.docsGrayText;
-    overrideSw.checked = Boolean(site);
-    overrideSw.disabled = !supported;
-    overrideSw.closest(".row").classList.toggle("disabled", !supported);
-    modes.hidden = !site;
+    modes.dataset.mode = mode;
+    modes.classList.toggle("disabled", !supported);
     for (const b of modes.querySelectorAll("button")) {
-      b.setAttribute("aria-checked", String(b.dataset.mode === site));
+      b.setAttribute("aria-checked", String(b.dataset.mode === mode));
+      b.disabled = !supported;
     }
 
-    if (!supported) {
-      statusEl.textContent = "Chrome doesn't let extensions change this page.";
-      return;
-    }
-    if (site) {
-      statusEl.textContent = "This site uses its own setting (overrides global).";
-      return;
-    }
-    if (!settings.enabled) {
-      statusEl.textContent = "Off: global Dark Mode is off.";
-      return;
-    }
-    const st = await pageStatus();
-    if (st && st.pageIsDark && st.applied === "off") {
-      statusEl.textContent = "Uses global Dark Mode. This page is already dark, so it's left as is.";
-    } else {
-      statusEl.textContent = "Uses global Dark Mode.";
+    // Only shown where Chrome blocks extensions, so the controls don't look broken.
+    statusEl.hidden = supported;
+    if (!supported) statusEl.textContent = "Chrome doesn't let extensions change this page.";
+
+    // Place the pill without sliding on open; slide on later changes.
+    if (!modes.classList.contains("animate")) {
+      void modes.offsetWidth;
+      modes.classList.add("animate");
     }
   }
 
@@ -78,22 +56,13 @@
     await chrome.storage.sync.set({ docsGrayText: graySw.checked });
   });
 
-  overrideSw.addEventListener("change", async () => {
-    if (overrideSw.checked) {
-      // Start the override from what the site shows now, flipped: the usual reason
-      // to override is that the global result is wrong for this site.
-      const settings = await DUSK.load();
-      const st = await pageStatus();
-      const now = st ? st.applied : DUSK.resolve(settings, key).mode;
-      await DUSK.setSite(key, now === "off" ? "dark" : "off");
-    } else {
-      await DUSK.setSite(key, null);
-    }
-  });
-
   modes.addEventListener("click", async (e) => {
     const b = e.target.closest("button[data-mode]");
-    if (b) await DUSK.setSite(key, b.dataset.mode);
+    if (!b) return;
+    // Move the pill now; storage confirms it a moment later.
+    modes.dataset.mode = b.dataset.mode;
+    for (const o of modes.querySelectorAll("button")) o.setAttribute("aria-checked", String(o === b));
+    await DUSK.setSite(key, b.dataset.mode === "auto" ? null : b.dataset.mode);
   });
 
   chrome.storage.onChanged.addListener((_c, area) => {
