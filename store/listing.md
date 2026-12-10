@@ -43,7 +43,7 @@ Spinel used to be called Dusk. It's the same extension.
 
 Like Spinel? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
-## Screenshots (1280x800, in store/screenshots, made by tests/store-shots.mjs)
+## Screenshots (1280x800, in store/screenshots)
 
 1. `1-docs-dark.png`: Google Docs dark with an image in the document.
 2. `2-sheets-dark.png`: Google Sheets dark, with black cells, white text and dim gridlines.

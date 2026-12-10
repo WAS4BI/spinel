@@ -34,7 +34,7 @@ For development, or to try changes before they reach the store:
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
-3. Pin Spinel from the puzzle-piece menu so the moon icon stays in the toolbar.
+3. Pin Spinel from the puzzle-piece menu so the gem icon stays in the toolbar.
 
 Pages that were already open before installing need a reload once.
 
@@ -126,7 +126,6 @@ node shots.mjs            # everything; or e.g. `node shots.mjs wikipedia overri
 ```
 
 Screenshots go to `test-shots/` (ignored by git). `HEADED=1 node shots.mjs` shows the browser.
-`node make-icons.mjs` re-renders the PNG icons from `icons/icon.svg`.
 
 ## Known gaps
 

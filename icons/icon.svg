@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#1d2030"/>
-  <path d="M82 22a44 44 0 1 0 24 70A38 38 0 0 1 82 22z" fill="#c9d1ff"/>
-  <circle cx="92" cy="34" r="4" fill="#c9d1ff" opacity=".8"/>
-  <circle cx="104" cy="54" r="2.5" fill="#c9d1ff" opacity=".6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <path d="M54.57 89.53L6.76 57.12L48.93 116.06Z" fill="#888fae" stroke="#888fae" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M70.75 13.43L8.24 50.12L56.06 82.53Z" fill="#c8cfe4" stroke="#c8cfe4" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M62.23 91.16L56.59 117.69L119.1 81Z" fill="#08090c" stroke="#08090c" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M63.72 84.16L120.58 74L78.41 15.06Z" fill="#1b212b" stroke="#1b212b" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M75.65 9.19L71.41 10.31L8.9 47L4 51.25L8.24 50.12L70.75 13.43Z" fill="#8e2bd6" stroke="#8e2bd6" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M56.06 82.53L8.24 50.12L4 51.25L6.76 57.12L54.57 89.53L58.81 88.4Z" fill="#8e2bd6" stroke="#8e2bd6" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M62.23 91.16L58.81 88.4L54.57 89.53L48.93 116.06L52.35 118.81L56.59 117.69Z" fill="#9a45e0" stroke="#9a45e0" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M78.41 15.06L120.58 74L124 76.75L121.24 70.88L79.07 11.94L75.65 9.19Z" fill="#b06cf0" stroke="#b06cf0" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M120.58 74L63.72 84.16L58.81 88.4L62.23 91.16L119.1 81L124 76.75Z" fill="#b06cf0" stroke="#b06cf0" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M63.72 84.16L78.41 15.06L75.65 9.19L70.75 13.43L56.06 82.53L58.81 88.4Z" fill="#b06cf0" stroke="#b06cf0" stroke-width="0.35" stroke-linejoin="round"/>
+  <path d="M4 51.25L6.76 57.12L48.93 116.06L52.35 118.81L56.59 117.69L119.1 81L124 76.75L121.24 70.88L79.07 11.94L75.65 9.19L71.41 10.31L8.9 47ZM7.2 51.93L9.02 55.79L50.85 114.25L52.96 115.95L55.58 115.25L117.57 78.87L120.8 76.07L118.98 72.21L77.15 13.75L75.04 12.05L72.42 12.75L10.43 49.13Z" fill-rule="evenodd" fill="#a565e6"/>
 </svg>
