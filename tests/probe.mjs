@@ -1,4 +1,4 @@
-// Quick look: node probe.mjs <name>=<url> ...  -> ../test-shots/probe-<name>.png with Dusk on.
+// Quick look: node probe.mjs <name>=<url> ...  -> ../test-shots/probe-<name>.png with Spinel on.
 import { chromium } from "playwright";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const profile = mkdtempSync(path.join(tmpdir(), "dusk-probe-"));
 const ctx = await chromium.launchPersistentContext(profile, {
   channel: "chromium", headless: !process.env.HEADED, viewport: { width: 1280, height: 860 },
-  args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
+  args: ["--mute-audio", `--disable-extensions-except=${root}`, `--load-extension=${root}`],
 });
 for (const arg of process.argv.slice(2)) {
   const [name, url] = arg.split(/=(.*)/s);

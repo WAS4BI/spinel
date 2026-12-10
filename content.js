@@ -1,4 +1,4 @@
-// Dusk content script. Runs at document_start in the top frame of every page.
+// Spinel content script. Runs at document_start in the top frame of every page.
 // It decides the mode for this host, injects one <style> element and keeps it in
 // sync with storage, so changes from the popup apply live.
 (() => {

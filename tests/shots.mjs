@@ -1,4 +1,4 @@
-// End-to-end check with Playwright's own Chromium and Dusk loaded unpacked.
+// End-to-end check with Playwright's own Chromium and Spinel loaded unpacked.
 // Saves before/after screenshots to ../test-shots and prints a summary.
 //   cd tests && npm install && npx playwright install chromium && node shots.mjs
 // Set HEADED=1 to watch it.
@@ -59,7 +59,7 @@ const ctx = await chromium.launchPersistentContext(profile, {
   headless: !process.env.HEADED,
   viewport: { width: 1280, height: 860 },
   colorScheme: "light",
-  args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
+  args: ["--mute-audio", `--disable-extensions-except=${root}`, `--load-extension=${root}`],
 });
 
 const { id: extId, page: ext } = await extPage(ctx);

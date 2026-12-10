@@ -7,7 +7,7 @@ A local cache remembers which sites were found to be already dark, to avoid a fl
 next visit. Nothing leaves the browser.
 
 **activeTab**
-When the user opens the popup, Dusk reads the current tab's address
+When the user opens the popup, Spinel reads the current tab's address
 to know which site the override applies to. It doesn't read page content through this
 permission and doesn't access other tabs.
 
@@ -34,6 +34,6 @@ the document is darkened. It doesn't read document content and makes no network 
 
 ## Privacy policy (short text to host)
 
-Dusk doesn't collect, store or transmit any personal data or browsing data. Its settings
+Spinel doesn't collect, store or transmit any personal data or browsing data. Its settings
 (the dark mode switch and per-site choices) are saved in your browser through Chrome's
 storage and synced only through your own Chrome account if you have sync turned on.

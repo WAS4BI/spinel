@@ -2,7 +2,7 @@
 // Docs, Sheets and Slides draw the document on <canvas>, so the whole canvas is
 // inverted along with the page. That is right for text and cells, but pictures
 // drawn on the canvas would come out as negatives. This wraps drawImage so a
-// picture is drawn pre-inverted while Dusk's dark mode is on; the page-level
+// picture is drawn pre-inverted while Spinel's dark mode is on; the page-level
 // inversion then turns it back to its real colors.
 //
 // Only real pictures (<img>, <video>, bitmaps decoded from image files) are touched.

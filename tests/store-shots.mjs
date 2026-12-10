@@ -1,6 +1,7 @@
 // Chrome Web Store screenshots (1280x800) into ../store/screenshots, with Playwright's own
-// Chromium and Dusk loaded unpacked (never your Chrome).
-//   cd tests && node store-shots.mjs
+// Chromium and Spinel loaded unpacked (never your Chrome).
+//   cd tests && node store-shots.mjs             # all five
+//   cd tests && node store-shots.mjs popup options  # only some
 import { chromium } from "playwright";
 import { mkdirSync, mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -11,6 +12,8 @@ import { extPage } from "./ext.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, "store", "screenshots");
 mkdirSync(out, { recursive: true });
+const only = process.argv.slice(2);
+const want = (name) => !only.length || only.includes(name);
 const W = 1280, H = 800;
 
 const profile = mkdtempSync(path.join(tmpdir(), "dusk-store-"));
@@ -20,7 +23,7 @@ const ctx = await chromium.launchPersistentContext(profile, {
   viewport: { width: W, height: H },
   colorScheme: "light",
   locale: "en-US",
-  args: ["--lang=en-US", `--disable-extensions-except=${root}`, `--load-extension=${root}`],
+  args: ["--mute-audio", "--lang=en-US", `--disable-extensions-except=${root}`, `--load-extension=${root}`],
 });
 const { id: extId, page: ext } = await extPage(ctx);
 const set = (s) => ext.evaluate((s) => chrome.storage.sync.set(s), s);
@@ -38,11 +41,18 @@ async function shot(name, url, { wait = 2500, settings = { enabled: true, sites:
   return page;
 }
 
-// 1. Wikipedia in Dark, photo in natural colors.
-(await shot("1-wikipedia-dark", "https://en.wikipedia.org/wiki/Moon")).close();
+// 1. Docs dark with an image, scrolled past the title and byline. 2. Sheets dark.
+if (want("docs")) (await shot("1-docs-dark", "https://docs.google.com/document/d/1Rxw4DRvWizdHh21CIOrE8sCdV92bQ2GetHFMAp0grC4/edit?hl=en", {
+  wait: 7000,
+  after: async (page) => { await page.mouse.move(700, 450); await page.mouse.wheel(0, 110); },
+})).close();
+if (want("sheets")) (await shot("2-sheets-dark", "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit?hl=en", { wait: 7000 })).close();
 
-// 2. The popup over a site: site shot + popup shot, composed on one 1280x800 frame.
-{
+// 3. Wikipedia in Dark, photo in natural colors.
+if (want("wikipedia")) (await shot("3-wikipedia-dark", "https://en.wikipedia.org/wiki/Moon")).close();
+
+// 4. The popup over a site: site shot + popup shot, composed on one 1280x800 frame.
+if (want("popup")) {
   const site = await shot("_bg", "https://en.wikipedia.org/wiki/Aurora");
   const bg = await site.screenshot({ type: "png" });
   await site.close();
@@ -63,19 +73,15 @@ async function shot(name, url, { wait = 2500, settings = { enabled: true, sites:
     <img src="data:image/png;base64,${pop.toString("base64")}" style="position:absolute;top:12px;right:16px;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)">
   </body>`);
   await comp.waitForTimeout(300);
-  await comp.screenshot({ path: path.join(out, "2-popup-override.png") });
-  console.log("saved 2-popup-override.png");
+  await comp.screenshot({ path: path.join(out, "4-popup.png") });
+  console.log("saved 4-popup.png");
   await comp.close();
   rmSync(path.join(out, "_bg.png"), { force: true });
 }
 
-// 3. Sheets dark. 4. Docs dark with an image.
-(await shot("3-sheets-dark", "https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit?hl=en", { wait: 7000 })).close();
-(await shot("4-docs-image-dark", "https://docs.google.com/document/d/1Rxw4DRvWizdHh21CIOrE8sCdV92bQ2GetHFMAp0grC4/edit?hl=en", { wait: 7000 })).close();
-
 // 5. Options page with a few overrides.
-await set({ enabled: true, sites: { "en.wikipedia.org": "dark", "news.ycombinator.com": "invert", "www.figma.com": "off", "docs.google.com": "dark" } });
-{
+if (want("options")) {
+  await set({ enabled: true, sites: { "en.wikipedia.org": "dark", "news.ycombinator.com": "invert", "figma.com": "off", "docs.google.com": "dark" } });
   const opts = await ctx.newPage();
   await opts.goto(`chrome-extension://${extId}/options.html`);
   await opts.waitForTimeout(500);

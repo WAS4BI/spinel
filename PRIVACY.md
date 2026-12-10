@@ -1,10 +1,10 @@
-# Dusk privacy policy
+# Spinel privacy policy
 
 Last updated: 2026-11-17
 
-Dusk does not collect, store, send or sell any personal data.
+Spinel does not collect, store, send or sell any personal data.
 
-- **No data leaves your browser.** Dusk makes no network requests, has no account, no
+- **No data leaves your browser.** Spinel makes no network requests, has no account, no
   analytics and no tracking.
 - **What it saves:** your settings (the global dark mode switch, your per-site overrides and
   the Google Docs text option) in Chrome's own storage, synced with your Chrome profile if

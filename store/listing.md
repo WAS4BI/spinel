@@ -1,9 +1,9 @@
 # Chrome Web Store listing (draft)
 
-**Name:** Dusk: Dark Mode
+**Name:** Spinel: Dark Mode for Google Docs & All Sites
 
 **Summary (132 chars max):**
-Dark mode for every site with per-site overrides. Also darkens Google Docs, Sheets and Slides, including the document itself.
+Dark mode for Google Docs, Sheets, Slides and every other website. The document itself goes dark, with a setting for each site.
 
 **Category:** Accessibility (alternative: Productivity)
 
@@ -11,40 +11,49 @@ Dark mode for every site with per-site overrides. Also darkens Google Docs, Shee
 
 ## Description
 
-Dusk turns the web dark, and lets you decide site by site.
+Spinel is a dark mode for every website, and it works where most of them don't: inside Google Docs, Sheets and Slides.
 
-- One switch for dark mode everywhere.
-- "This site" picks Auto, Off, Dark or Invert for each site. Auto follows the global switch.
-- Pages that are already dark are detected and left alone.
+GOOGLE DOCS, SHEETS AND SLIDES
+- The document itself goes dark, not just the toolbar: black page, white text, dim gridlines.
+- Pictures in your documents keep their real colors.
+- Spreadsheet text stays sharp, without colored fringes.
+- Only your view changes. People you share a file with see it as usual.
+
+EVERY OTHER WEBSITE
+- One switch turns the whole web dark.
 - Photos and videos keep their real colors.
-- No white flash while pages load.
-- Works on Google Docs, Sheets and Slides: the document itself goes dark (black page,
-  white text, dim gridlines), not just the toolbar. Pictures in your documents keep their
-  colors, and an optional fix keeps text in Sheets sharp instead of color-fringed.
-- Changes apply instantly to open tabs, no reload.
-- Settings sync with your Chrome profile.
+- Sites that already have a dark theme are detected and left alone.
+- No white flash while a page loads.
+- Changes show up right away in your open tabs, no reload.
 
-Modes:
-- Dark: a soft dark theme that keeps images and video natural.
-- Invert: a plain inversion of the whole page, for sites Dark doesn't suit.
-- Off: the site as it is.
+YOUR RULES, SITE BY SITE
+- Auto: follows the main switch.
+- Off: leaves the site as it is.
+- Dark: always dark.
+- Invert: flips all the colors, for the odd site that needs it.
 
-Dusk has no account, no tracking and no network requests. Your settings stay in your
-Chrome profile.
+Good for reading at night, long writing sessions, and eyes that are tired of white pages.
 
-Like Dusk? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
+PRIVATE
+- No account, no ads, no tracking, no network requests.
+- Your settings sync with your Chrome profile and go nowhere else.
+- Open source: https://github.com/WAS4BI/spinel
+
+Spinel used to be called Dusk. It's the same extension.
+
+Like Spinel? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 ## Screenshots (1280x800, in store/screenshots, made by tests/store-shots.mjs)
 
-1. A Wikipedia article in Dark with its photo in natural colors.
-2. The popup over a site, with "This site" set to Dark.
-3. Google Sheets dark: black cells, white text, dim gridlines.
-4. Google Docs dark with an image in the document.
-5. Options page listing site overrides.
+1. `1-docs-dark.png`: Google Docs dark with an image in the document.
+2. `2-sheets-dark.png`: Google Sheets dark, with black cells, white text and dim gridlines.
+3. `3-wikipedia-dark.png`: a Wikipedia article in Dark with its photo in natural colors.
+4. `4-popup.png`: the popup over a site, with "This site" set to Dark.
+5. `5-options.png`: the options page listing site overrides.
 
 ## Single purpose (for the review form)
 
-Dusk applies a dark color scheme to web pages, with a global on/off switch and per-site
+Spinel applies a dark color scheme to web pages, with a global on/off switch and per-site
 overrides.
 
 ## Privacy policy URL

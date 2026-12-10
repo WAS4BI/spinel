@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Dusk: Dark Mode",
-  "short_name": "Dusk",
-  "version": "0.2.0",
-  "description": "Dark mode for every site, with per-site overrides. Also darkens Google Docs, Sheets and Slides.",
+  "name": "Spinel: Dark Mode for Google Docs & All Sites",
+  "short_name": "Spinel",
+  "version": "0.3.0",
+  "description": "Dark mode for Google Docs, Sheets, Slides and every other website. The document itself goes dark, with a setting for each site.",
   "permissions": ["storage", "activeTab"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Dusk",
+    "default_title": "Spinel",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

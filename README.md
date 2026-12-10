@@ -1,30 +1,32 @@
-# Dusk
+# Spinel
 
-Dark mode for Chrome with a global switch and per-site overrides. It also works on
-Google Docs, Sheets and Slides, which draw the document on a canvas that ordinary
-CSS recoloring can't reach.
+Dark mode for every website and Google Docs. Spinel is a Chrome extension with one global
+switch and per-site overrides. It also works on Google Docs, Sheets and Slides, which draw
+the document on a canvas that ordinary CSS recoloring can't reach.
+
+Spinel used to be called Dusk.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K3B428Z3ZF)
 
-**Get it on the [Chrome Web Store](https://chromewebstore.google.com/detail/dusk-dark-mode/phohgcgapnggmiffjfilmnokhmgepljo).**
+**Get it on the [Chrome Web Store](https://chromewebstore.google.com/detail/phohgcgapnggmiffjfilmnokhmgepljo).**
 
 Plain JavaScript, Manifest V3, no build step.
 
 ## What it looks like
 
+Google Docs and Google Sheets, which ordinary dark mode extensions can't reach:
+
+![Google Docs in Dark mode, with an inserted picture in its real colors](store/screenshots/1-docs-dark.png)
+
+![Google Sheets in Dark mode](store/screenshots/2-sheets-dark.png)
+
 Wikipedia with Dark on. Photos keep their real colors:
 
-![Wikipedia in Dark mode](store/screenshots/1-wikipedia-dark.png)
+![Wikipedia in Dark mode](store/screenshots/3-wikipedia-dark.png)
 
 The popup, with a per-site override:
 
-![The Dusk popup with a site override](store/screenshots/2-popup-override.png)
-
-Google Sheets and Google Docs, which ordinary dark mode extensions can't reach:
-
-![Google Sheets in Dark mode](store/screenshots/3-sheets-dark.png)
-
-![Google Docs in Dark mode, with an inserted picture in its real colors](store/screenshots/4-docs-image-dark.png)
+![The Spinel popup with a site override](store/screenshots/4-popup.png)
 
 ## Install from source (load unpacked)
 
@@ -32,7 +34,7 @@ For development, or to try changes before they reach the store:
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
 2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
-3. Pin Dusk from the puzzle-piece menu so the moon icon stays in the toolbar.
+3. Pin Spinel from the puzzle-piece menu so the moon icon stays in the toolbar.
 
 Pages that were already open before installing need a reload once.
 
@@ -67,7 +69,7 @@ Settings are stored with `chrome.storage.sync`, so they follow your Chrome profi
 - SVG images are left inverted: they're usually logos, icons, diagrams and math in dark ink
   on a transparent background, which would disappear on a dark page.
 - **Already-dark pages are left alone.** After the page loads (and again a bit later for
-  sites that switch theme with JavaScript), Dusk samples the background color behind several
+  sites that switch theme with JavaScript), Spinel samples the background color behind several
   points on the screen, ignoring points that land on a picture. If most are dark, it removes
   its filter. Hosts found dark are remembered so the next visit doesn't flash. A site
   override set to Dark skips this check and always darkens.
@@ -88,13 +90,13 @@ dark. The canvas is **not** turned back here, since the canvas is the document.
 Two small scripts run in the page itself (`docs-main.js`) to make that work:
 
 - **Pictures on the canvas.** Docs draws inserted images and charts onto the canvas, so the
-  page inversion would make them negative. Dusk wraps `drawImage` so a picture (`<img>`,
+  page inversion would make them negative. Spinel wraps `drawImage` so a picture (`<img>`,
   `<video>` or a bitmap decoded from an image file) is drawn pre-inverted while Dark is on;
   the page inversion then turns it back to its real colors. Canvas-to-canvas copies are left
   alone (Google uses those for text tiles).
 - **Grayscale text in Docs** (on by default). Sheets draws its grid on an opaque canvas, where
   Chrome uses LCD (subpixel, ClearType-style) text smoothing. Inverted, the colored fringes
-  swap sides and the text looks blurry with orange and blue edges. With this setting on, Dusk
+  swap sides and the text looks blurry with orange and blue edges. With this setting on, Spinel
   creates those canvases with transparency allowed, which makes Chrome use grayscale smoothing
   that inverts cleanly. In testing this took the colored pixels in Sheets text from about 70%
   to 0%. It's read when Google creates the canvas, so reload the tab after changing it.
@@ -109,7 +111,7 @@ stays a photo); text slides on a white background come out dark.
   changing.
 - Content script on all sites: needed to apply dark mode to any page you visit.
 
-Dusk doesn't collect, send or store any browsing data outside your own Chrome profile.
+Spinel doesn't collect, send or store any browsing data outside your own Chrome profile.
 
 ## Testing
 
