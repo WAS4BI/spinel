@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Spinel: site overrides</title>
+  <title data-i18n="optionsTitle">Spinel: site overrides</title>
   <link rel="stylesheet" href="popup.css">
   <style>
     body { width: auto; max-width: 560px; margin: 32px auto; padding: 0 16px; }
@@ -18,17 +18,18 @@
       border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer;
     }
     button.remove:hover { border-color: var(--muted); }
-    .empty { color: var(--muted); padding: 12px 4px; }
+    .empty { color: var(--muted); padding: 12px 0; }
     .support { margin-top: 32px; color: var(--muted); font-size: 12px; }
     .support a { color: var(--text); }
   </style>
 </head>
 <body>
-  <h1>Site overrides</h1>
-  <p class="lead">These sites use their own setting instead of the global Dark Mode switch.</p>
+  <h1 data-i18n="overridesHeading">Site overrides</h1>
+  <p class="lead" data-i18n="overridesLead">These sites use their own setting instead of the global Dark Mode switch.</p>
   <table><tbody id="list"></tbody></table>
   <p id="empty" class="empty" hidden>No overrides yet. Pick Off, Dark or Invert under "This site" in the popup.</p>
-  <p class="support">Like Spinel? <a href="https://ko-fi.com/K3B428Z3ZF" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a></p>
+  <p class="support"><span data-i18n="like">Like Spinel?</span> <a data-i18n="kofi" href="https://ko-fi.com/K3B428Z3ZF" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a></p>
+  <script src="i18n.js"></script>
   <script src="common.js"></script>
   <script src="options.js"></script>
 </body>

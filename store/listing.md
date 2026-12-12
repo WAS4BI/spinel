@@ -7,7 +7,7 @@ Dark mode for Google Docs, Sheets, Slides and every other website. The document 
 
 **Category:** Accessibility (alternative: Productivity)
 
-**Language:** English
+**Language:** English (translations: `listing.<code>.md`, one per locale in `_locales`)
 
 ## Description
 

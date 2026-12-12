@@ -1,0 +1,101 @@
+{
+  "langCode": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "Spinel: Google ドキュメントとすべてのサイトをダークモードに"
+  },
+  "extShortName": {
+    "message": "Spinel"
+  },
+  "extDescription": {
+    "message": "Google ドキュメント、スプレッドシート、スライド、その他すべてのウェブサイトをダークモードに。ドキュメント本体も暗くなり、サイトごとに設定できます。"
+  },
+  "actionTitle": {
+    "message": "Spinel"
+  },
+  "siteSettings": {
+    "message": "サイトごとの設定"
+  },
+  "thisPage": {
+    "message": "このページ"
+  },
+  "localFile": {
+    "message": "ローカル ファイル"
+  },
+  "darkMode": {
+    "message": "ダークモード"
+  },
+  "thisSite": {
+    "message": "このサイト"
+  },
+  "modeAuto": {
+    "message": "自動"
+  },
+  "modeOff": {
+    "message": "オフ"
+  },
+  "modeDark": {
+    "message": "ダーク"
+  },
+  "modeInvert": {
+    "message": "反転"
+  },
+  "grayText": {
+    "message": "ドキュメントの文字をグレースケールに"
+  },
+  "grayHint": {
+    "message": "反転した文字がくっきりします。変更後はタブを再読み込みしてください。"
+  },
+  "blocked": {
+    "message": "Chrome の制限により、拡張機能はこのページを変更できません。"
+  },
+  "optionsTitle": {
+    "message": "Spinel: サイトごとの設定"
+  },
+  "overridesHeading": {
+    "message": "サイトごとの設定"
+  },
+  "overridesLead": {
+    "message": "これらのサイトでは、全体の「ダークモード」スイッチではなく、サイト独自の設定が使われます。"
+  },
+  "overridesEmpty": {
+    "message": "サイトごとの設定はまだありません。ポップアップの「$SITE$」で「$OFF$」「$DARK$」「$INVERT$」のいずれかを選んでください。",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "removeAria": {
+    "message": "$HOST$ の設定を削除",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "Spinel を気に入っていただけましたか？"
+  },
+  "kofi": {
+    "message": "Ko-fi でコーヒーをおごる"
+  }
+}

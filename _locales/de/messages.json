@@ -1,0 +1,101 @@
+{
+  "langCode": {
+    "message": "de"
+  },
+  "extName": {
+    "message": "Spinel: Dunkelmodus für Google Docs und alle Websites"
+  },
+  "extShortName": {
+    "message": "Spinel"
+  },
+  "extDescription": {
+    "message": "Dark Mode für Google Docs, Tabellen, Präsentationen und jede Website. Auch das Dokument selbst wird dunkel, pro Website einstellbar."
+  },
+  "actionTitle": {
+    "message": "Spinel"
+  },
+  "siteSettings": {
+    "message": "Website-Einstellungen"
+  },
+  "thisPage": {
+    "message": "diese Seite"
+  },
+  "localFile": {
+    "message": "lokale Datei"
+  },
+  "darkMode": {
+    "message": "Dunkelmodus"
+  },
+  "thisSite": {
+    "message": "Diese Website"
+  },
+  "modeAuto": {
+    "message": "Auto"
+  },
+  "modeOff": {
+    "message": "Aus"
+  },
+  "modeDark": {
+    "message": "Dunkel"
+  },
+  "modeInvert": {
+    "message": "Invers"
+  },
+  "grayText": {
+    "message": "Graustufentext in Docs"
+  },
+  "grayHint": {
+    "message": "Schärferer invertierter Text. Laden Sie den Tab nach einer Änderung neu."
+  },
+  "blocked": {
+    "message": "Chrome erlaubt Erweiterungen nicht, diese Seite zu ändern."
+  },
+  "optionsTitle": {
+    "message": "Spinel: Website-Einstellungen"
+  },
+  "overridesHeading": {
+    "message": "Website-Einstellungen"
+  },
+  "overridesLead": {
+    "message": "Diese Websites verwenden ihre eigene Einstellung statt des globalen Schalters „Dunkelmodus“."
+  },
+  "overridesEmpty": {
+    "message": "Noch keine Website-Einstellungen. Wählen Sie im Pop-up unter „$SITE$“ $OFF$, $DARK$ oder $INVERT$.",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "removeAria": {
+    "message": "Einstellung für $HOST$ entfernen",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "Gefällt Ihnen Spinel?"
+  },
+  "kofi": {
+    "message": "Spendieren Sie mir einen Kaffee auf Ko-fi"
+  }
+}

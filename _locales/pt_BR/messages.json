@@ -1,0 +1,101 @@
+{
+  "langCode": {
+    "message": "pt-BR"
+  },
+  "extName": {
+    "message": "Spinel: modo escuro para Google Docs e todos os sites"
+  },
+  "extShortName": {
+    "message": "Spinel"
+  },
+  "extDescription": {
+    "message": "Modo escuro para Google Docs, Sheets, Slides e qualquer outro site. O próprio documento fica escuro, com uma configuração por site."
+  },
+  "actionTitle": {
+    "message": "Spinel"
+  },
+  "siteSettings": {
+    "message": "Configurações por site"
+  },
+  "thisPage": {
+    "message": "esta página"
+  },
+  "localFile": {
+    "message": "arquivo local"
+  },
+  "darkMode": {
+    "message": "Modo escuro"
+  },
+  "thisSite": {
+    "message": "Este site"
+  },
+  "modeAuto": {
+    "message": "Auto"
+  },
+  "modeOff": {
+    "message": "Desligado"
+  },
+  "modeDark": {
+    "message": "Escuro"
+  },
+  "modeInvert": {
+    "message": "Inverter"
+  },
+  "grayText": {
+    "message": "Texto em tons de cinza no Docs"
+  },
+  "grayHint": {
+    "message": "Texto invertido mais nítido. Recarregue a guia depois de mudar."
+  },
+  "blocked": {
+    "message": "O Chrome não permite que extensões alterem esta página."
+  },
+  "optionsTitle": {
+    "message": "Spinel: configurações por site"
+  },
+  "overridesHeading": {
+    "message": "Configurações por site"
+  },
+  "overridesLead": {
+    "message": "Estes sites usam a própria configuração em vez da chave geral do Modo escuro."
+  },
+  "overridesEmpty": {
+    "message": "Ainda não há configurações por site. Escolha $OFF$, $DARK$ ou $INVERT$ em “$SITE$” no pop-up.",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "Remover"
+  },
+  "removeAria": {
+    "message": "Remover a configuração de $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "Gostou do Spinel?"
+  },
+  "kofi": {
+    "message": "Me pague um café no Ko-fi"
+  }
+}

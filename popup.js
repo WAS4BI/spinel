@@ -22,7 +22,7 @@
     }
   }
   const key = DUSK.hostKey(host);
-  $("host").textContent = supported ? key || "local file" : "this page";
+  $("host").textContent = supported ? key || t("localFile") : t("thisPage");
 
   async function render() {
     const settings = await DUSK.load();
@@ -39,7 +39,7 @@
 
     // Only shown where Chrome blocks extensions, so the controls don't look broken.
     statusEl.hidden = supported;
-    if (!supported) statusEl.textContent = "Chrome doesn't let extensions change this page.";
+    if (!supported) statusEl.textContent = t("blocked");
 
     // Place the pill without sliding on open; slide on later changes.
     if (!modes.classList.contains("animate")) {

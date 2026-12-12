@@ -1,0 +1,101 @@
+{
+  "langCode": {
+    "message": "ru"
+  },
+  "extName": {
+    "message": "Spinel: тёмная тема для Google Документов и всех сайтов"
+  },
+  "extShortName": {
+    "message": "Spinel"
+  },
+  "extDescription": {
+    "message": "Тёмная тема для Google Документов, Таблиц, Презентаций и всех других сайтов. Темнеет сам документ, для каждого сайта своя настройка."
+  },
+  "actionTitle": {
+    "message": "Spinel"
+  },
+  "siteSettings": {
+    "message": "Настройки сайтов"
+  },
+  "thisPage": {
+    "message": "эта страница"
+  },
+  "localFile": {
+    "message": "локальный файл"
+  },
+  "darkMode": {
+    "message": "Тёмная тема"
+  },
+  "thisSite": {
+    "message": "Этот сайт"
+  },
+  "modeAuto": {
+    "message": "Авто"
+  },
+  "modeOff": {
+    "message": "Выкл."
+  },
+  "modeDark": {
+    "message": "Тёмная"
+  },
+  "modeInvert": {
+    "message": "Негатив"
+  },
+  "grayText": {
+    "message": "Текст в оттенках серого в Документах"
+  },
+  "grayHint": {
+    "message": "Инвертированный текст выглядит чётче. После изменения перезагрузите вкладку."
+  },
+  "blocked": {
+    "message": "Chrome не разрешает расширениям изменять эту страницу."
+  },
+  "optionsTitle": {
+    "message": "Spinel: настройки сайтов"
+  },
+  "overridesHeading": {
+    "message": "Настройки сайтов"
+  },
+  "overridesLead": {
+    "message": "На этих сайтах действует своя настройка вместо общего переключателя «Тёмная тема»."
+  },
+  "overridesEmpty": {
+    "message": "Отдельных настроек пока нет. Выберите «$OFF$», «$DARK$» или «$INVERT$» в разделе «$SITE$» во всплывающем окне.",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "Удалить"
+  },
+  "removeAria": {
+    "message": "Удалить настройку для $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "Нравится Spinel?"
+  },
+  "kofi": {
+    "message": "Угостите меня кофе на Ko-fi"
+  }
+}

@@ -12,6 +12,8 @@
 * { box-sizing: border-box; }
 
 html, body { margin: 0; background: var(--bg); color: var(--text); }
+/* Japanese has no spaces: break between phrases, not inside a word (popup and options). */
+:lang(ja) body { word-break: auto-phrase; }
 
 body {
   width: 300px;
@@ -70,12 +72,15 @@ header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 9px 2px;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
 }
 .row[hidden] { display: none; }
 .row small { color: var(--muted); font-size: 11px; }
+/* Chinese hint: wrap at the comma, never leave one character alone on a line. */
+:lang(zh) .row small { word-break: keep-all; overflow-wrap: anywhere; }
 
 .switch {
   appearance: none;
@@ -143,6 +148,9 @@ header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
   border: 0;
   border-radius: 6px;
   padding: 6px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
   transition: color 0.25s ease;
 }

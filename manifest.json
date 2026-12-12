@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Spinel: Dark Mode for Google Docs & All Sites",
-  "short_name": "Spinel",
-  "version": "0.3.1",
-  "description": "Dark mode for Google Docs, Sheets, Slides and every other website. The document itself goes dark, with a setting for each site.",
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
+  "version": "0.3.2",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "permissions": ["storage", "activeTab"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Spinel",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

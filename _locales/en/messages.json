@@ -1,0 +1,126 @@
+{
+  "langCode": {
+    "message": "en",
+    "description": "Value for the lang attribute of the popup and options pages (BCP 47)."
+  },
+  "extName": {
+    "message": "Spinel: Dark Mode for Google Docs & All Sites",
+    "description": "Store and extension name. Keep the brand \"Spinel\" untranslated. Max 75 characters."
+  },
+  "extShortName": {
+    "message": "Spinel",
+    "description": "Short name, max 12 characters. Brand, not translated."
+  },
+  "extDescription": {
+    "message": "Dark mode for Google Docs, Sheets, Slides and every other website. The document itself goes dark, with a setting for each site.",
+    "description": "Store summary, max 132 characters."
+  },
+  "actionTitle": {
+    "message": "Spinel",
+    "description": "Toolbar button tooltip. Brand, not translated."
+  },
+  "siteSettings": {
+    "message": "Site settings",
+    "description": "Tooltip and accessible name of the gear button that opens the list of per-site settings."
+  },
+  "thisPage": {
+    "message": "this page",
+    "description": "Shown in the popup's address box when the current tab has no site address."
+  },
+  "localFile": {
+    "message": "local file",
+    "description": "Shown in the popup's address box for a file:// page."
+  },
+  "darkMode": {
+    "message": "Dark Mode",
+    "description": "Name of the global on/off switch in the popup."
+  },
+  "thisSite": {
+    "message": "This site",
+    "description": "Heading above the four per-site mode buttons."
+  },
+  "modeAuto": {
+    "message": "Auto",
+    "description": "Mode button: follow the global switch. Must fit a quarter of a 300px popup."
+  },
+  "modeOff": {
+    "message": "Off",
+    "description": "Mode button: leave this site unchanged. Must fit a quarter of a 300px popup."
+  },
+  "modeDark": {
+    "message": "Dark",
+    "description": "Mode button: always darken this site. Must fit a quarter of a 300px popup."
+  },
+  "modeInvert": {
+    "message": "Invert",
+    "description": "Mode button: invert all colors of this site. Must fit a quarter of a 300px popup."
+  },
+  "grayText": {
+    "message": "Grayscale text in Docs",
+    "description": "Popup option shown only on Google Docs/Sheets/Slides: grayscale (not LCD) text smoothing."
+  },
+  "grayHint": {
+    "message": "Sharper inverted text. Reload the tab after changing.",
+    "description": "Explanation under the grayscale text option."
+  },
+  "blocked": {
+    "message": "Chrome doesn't let extensions change this page.",
+    "description": "Note in the popup on chrome:// pages and the Web Store, where extensions can't run."
+  },
+  "optionsTitle": {
+    "message": "Spinel: site overrides",
+    "description": "Browser tab title of the options page."
+  },
+  "overridesHeading": {
+    "message": "Site overrides",
+    "description": "Heading of the options page."
+  },
+  "overridesLead": {
+    "message": "These sites use their own setting instead of the global Dark Mode switch.",
+    "description": "Intro text of the options page. Refers to the global switch by its name (darkMode)."
+  },
+  "overridesEmpty": {
+    "message": "No overrides yet. Pick $OFF$, $DARK$ or $INVERT$ under \"$SITE$\" in the popup.",
+    "description": "Shown when no site has its own setting. Placeholders are the mode button names and the 'This site' heading.",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "Remove",
+    "description": "Button that removes a site's own setting."
+  },
+  "removeAria": {
+    "message": "Remove the override for $HOST$",
+    "description": "Accessible name of the remove button for one site.",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "Like Spinel?",
+    "description": "Support line on the options page."
+  },
+  "kofi": {
+    "message": "Buy me a coffee on Ko-fi",
+    "description": "Link text to the Ko-fi tip page."
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "langCode": {
+    "message": "fr"
+  },
+  "extName": {
+    "message": "Spinel : mode sombre pour Google Docs et tous les sites"
+  },
+  "extShortName": {
+    "message": "Spinel"
+  },
+  "extDescription": {
+    "message": "Mode sombre pour Google Docs, Sheets, Slides et tous les autres sites. Même le document s’assombrit, réglable site par site."
+  },
+  "actionTitle": {
+    "message": "Spinel"
+  },
+  "siteSettings": {
+    "message": "Réglages par site"
+  },
+  "thisPage": {
+    "message": "cette page"
+  },
+  "localFile": {
+    "message": "fichier local"
+  },
+  "darkMode": {
+    "message": "Mode sombre"
+  },
+  "thisSite": {
+    "message": "Ce site"
+  },
+  "modeAuto": {
+    "message": "Auto"
+  },
+  "modeOff": {
+    "message": "Désactivé"
+  },
+  "modeDark": {
+    "message": "Sombre"
+  },
+  "modeInvert": {
+    "message": "Inverser"
+  },
+  "grayText": {
+    "message": "Texte en niveaux de gris dans Docs"
+  },
+  "grayHint": {
+    "message": "Texte inversé plus net. Rechargez l’onglet après modification."
+  },
+  "blocked": {
+    "message": "Chrome ne permet pas aux extensions de modifier cette page."
+  },
+  "optionsTitle": {
+    "message": "Spinel : réglages par site"
+  },
+  "overridesHeading": {
+    "message": "Réglages par site"
+  },
+  "overridesLead": {
+    "message": "Ces sites utilisent leur propre réglage au lieu de l’interrupteur général Mode sombre."
+  },
+  "overridesEmpty": {
+    "message": "Aucun réglage par site pour l’instant. Choisissez $OFF$, $DARK$ ou $INVERT$ sous « $SITE$ » dans la fenêtre de l’extension.",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "removeAria": {
+    "message": "Retirer le réglage de $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "Vous aimez Spinel ?"
+  },
+  "kofi": {
+    "message": "Offrez-moi un café sur Ko-fi"
+  }
+}

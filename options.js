@@ -1,5 +1,6 @@
 // Options page: list per-site overrides, each with a remove button.
-const LABELS = { off: "Off", dark: "Dark", invert: "Invert" };
+const LABELS = { off: t("modeOff"), dark: t("modeDark"), invert: t("modeInvert") };
+document.getElementById("empty").textContent = t("overridesEmpty", [LABELS.off, LABELS.dark, LABELS.invert, t("thisSite")]);
 
 async function render() {
   const { sites } = await DUSK.load();
@@ -19,7 +20,8 @@ async function render() {
     act.className = "act";
     const btn = document.createElement("button");
     btn.className = "remove";
-    btn.textContent = "Remove";
+    btn.textContent = t("remove");
+    btn.setAttribute("aria-label", t("removeAria", host));
     btn.addEventListener("click", () => DUSK.setSite(host, null));
     act.append(btn);
     tr.append(site, mode, act);

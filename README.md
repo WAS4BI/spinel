@@ -55,6 +55,13 @@ The gear button (or the extension's Options) lists all overrides with a Remove b
 
 Settings are stored with `chrome.storage.sync`, so they follow your Chrome profile.
 
+## Languages
+
+Spinel follows Chrome's language: English, Spanish, Portuguese (Brazil), French, German,
+Japanese, Russian and Simplified Chinese. The strings are in `_locales/<code>/messages.json`
+(English in `_locales/en` has a note on each one); `i18n.js` fills the popup and options page
+from them. The translated store texts are in `store/listing.<code>.md`.
+
 ## How the modes work
 
 **Dark** (the default when the global switch is on)
@@ -126,6 +133,16 @@ node shots.mjs            # everything; or e.g. `node shots.mjs wikipedia overri
 ```
 
 Screenshots go to `test-shots/` (ignored by git). `HEADED=1 node shots.mjs` shows the browser.
+
+For the translations:
+
+```sh
+node locales.mjs          # store length limits, missing or empty strings, placeholders
+node i18n.mjs             # popup and options page in each language (or e.g. `node i18n.mjs es ja`)
+```
+
+`i18n.mjs` starts Chromium with `--lang=<code>`, saves `test-shots/i18n-<code>*.png` and fails
+on untranslated, empty or clipped text.
 
 ## Known gaps
 

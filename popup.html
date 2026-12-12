@@ -9,34 +9,35 @@
   <header>
     <svg class="logo" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 2 10l8 11 12-7Z"/><path fill="#fff" d="M14 3 2 10l8 11 1-8Z"/><path d="M11 13l11 1"/></svg>
     <span class="brand">Spinel</span>
-    <a id="options" class="gear" href="options.html" target="_blank" aria-label="Site settings" title="Site settings">
+    <a id="options" class="gear" href="options.html" target="_blank" aria-label="Site settings" title="Site settings" data-i18n-aria-label="siteSettings" data-i18n-title="siteSettings">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
     </a>
   </header>
 
-  <div class="host"><span id="host">this page</span></div>
+  <div class="host"><span id="host" data-i18n="thisPage">this page</span></div>
 
   <label class="row">
-    <span>Dark Mode</span>
+    <span data-i18n="darkMode">Dark Mode</span>
     <input type="checkbox" id="global" class="switch">
   </label>
 
-  <div class="label" id="siteLabel">This site</div>
+  <div class="label" id="siteLabel" data-i18n="thisSite">This site</div>
   <div id="modes" class="segmented" role="radiogroup" aria-labelledby="siteLabel" data-mode="auto">
     <div class="pill" aria-hidden="true"></div>
-    <button type="button" data-mode="auto" role="radio">Auto</button>
-    <button type="button" data-mode="off" role="radio">Off</button>
-    <button type="button" data-mode="dark" role="radio">Dark</button>
-    <button type="button" data-mode="invert" role="radio">Invert</button>
+    <button type="button" data-mode="auto" role="radio" data-i18n="modeAuto">Auto</button>
+    <button type="button" data-mode="off" role="radio" data-i18n="modeOff">Off</button>
+    <button type="button" data-mode="dark" role="radio" data-i18n="modeDark">Dark</button>
+    <button type="button" data-mode="invert" role="radio" data-i18n="modeInvert">Invert</button>
   </div>
 
   <label id="grayRow" class="row" hidden>
-    <span>Grayscale text in Docs<br><small>Sharper inverted text. Reload the tab after changing.</small></span>
+    <span><span data-i18n="grayText">Grayscale text in Docs</span><br><small data-i18n="grayHint">Sharper inverted text. Reload the tab after changing.</small></span>
     <input type="checkbox" id="grayText" class="switch">
   </label>
 
   <p id="status" class="status" hidden></p>
 
+  <script src="i18n.js"></script>
   <script src="common.js"></script>
   <script src="popup.js"></script>
 </body>

@@ -1,0 +1,101 @@
+{
+  "langCode": {
+    "message": "zh-CN"
+  },
+  "extName": {
+    "message": "Spinel：Google 文档及所有网站的深色模式"
+  },
+  "extShortName": {
+    "message": "Spinel"
+  },
+  "extDescription": {
+    "message": "为 Google 文档、表格、幻灯片及其他所有网站开启深色模式（暗黑模式）。文档本身也会变暗，并可为每个网站单独设置。"
+  },
+  "actionTitle": {
+    "message": "Spinel"
+  },
+  "siteSettings": {
+    "message": "网站设置"
+  },
+  "thisPage": {
+    "message": "此页面"
+  },
+  "localFile": {
+    "message": "本地文件"
+  },
+  "darkMode": {
+    "message": "深色模式"
+  },
+  "thisSite": {
+    "message": "此网站"
+  },
+  "modeAuto": {
+    "message": "自动"
+  },
+  "modeOff": {
+    "message": "关闭"
+  },
+  "modeDark": {
+    "message": "深色"
+  },
+  "modeInvert": {
+    "message": "反色"
+  },
+  "grayText": {
+    "message": "文档中使用灰度文字"
+  },
+  "grayHint": {
+    "message": "反色后文字更清晰，更改后需重新加载标签页。"
+  },
+  "blocked": {
+    "message": "Chrome 不允许扩展程序更改此页面。"
+  },
+  "optionsTitle": {
+    "message": "Spinel：网站设置"
+  },
+  "overridesHeading": {
+    "message": "网站设置"
+  },
+  "overridesLead": {
+    "message": "这些网站使用各自的设置，不跟随全局“深色模式”开关。"
+  },
+  "overridesEmpty": {
+    "message": "还没有单独设置的网站。请在弹出窗口的“$SITE$”下选择“$OFF$”、“$DARK$”或“$INVERT$”。",
+    "placeholders": {
+      "off": {
+        "content": "$1",
+        "example": "Off"
+      },
+      "dark": {
+        "content": "$2",
+        "example": "Dark"
+      },
+      "invert": {
+        "content": "$3",
+        "example": "Invert"
+      },
+      "site": {
+        "content": "$4",
+        "example": "This site"
+      }
+    }
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "removeAria": {
+    "message": "移除 $HOST$ 的设置",
+    "placeholders": {
+      "host": {
+        "content": "$1",
+        "example": "en.wikipedia.org"
+      }
+    }
+  },
+  "like": {
+    "message": "喜欢 Spinel？"
+  },
+  "kofi": {
+    "message": "在 Ko-fi 上请我喝杯咖啡"
+  }
+}
