@@ -117,6 +117,7 @@ stays a photo); text slides on a white background come out dark.
 - `activeTab`: let the popup read the current tab's address, to know which site it's
   changing.
 - Content script on all sites: needed to apply dark mode to any page you visit.
+- `scripting` (Firefox only): register the early stylesheets described under Firefox.
 
 Spinel doesn't collect, send or store any browsing data outside your own Chrome profile.
 
@@ -155,9 +156,22 @@ npx web-ext lint --source-dir ../dist/firefox
 node firefox.mjs          # real Firefox, temporary profile, headless and muted
 ```
 
+Firefox answers the content script's storage read a few milliseconds later than Chrome, enough
+for a fast or cached page to paint once in white. So the Firefox build alone also has a
+background page, `firefox/background.js`, that keeps stylesheets registered with
+`scripting.registerContentScripts` in step with the settings: the dark sheet on every page that
+will be dark (sites set to Off or Invert and hosts known to be dark left out), the Google editors'
+sheet, and the invert sheet on sites set to Invert. Firefox puts them in at `document_start`
+with no storage read. `pack.mjs` makes them (`early/*.css`) from the CSS in `content.js`, every
+rule limited to `html:not([data-dusk])`, so they go quiet as soon as `content.js` sets that
+attribute with its own style and everything after that (live switching, the already-dark check)
+works as in Chrome. `firefox.mjs` checks on local pages, fresh and cached, that the look is
+right from the top of `<head>` on, every frame, for dark, Off, Invert and known-dark sites.
+
 `pack.mjs` writes the Firefox manifest (`options_ui` instead of `options_page`, the gecko id
-`spinel@was4bi`, which must never change, `strict_min_version` 128 for the main-world script
-and `data_collection_permissions: none`), names Firefox in the popup's note on protected pages,
+`spinel@was4bi`, which must never change, `strict_min_version` 128 for the main-world script,
+`data_collection_permissions: none`, the background page and the `scripting` permission it
+needs), names Firefox in the popup's note on protected pages,
 and shortens the translated names that are over AMO's 50 characters. The AMO listing texts are
 in `store/firefox/`. To try it by hand: `about:debugging` > This Firefox > Load Temporary
 Add-on, and pick `dist/firefox/manifest.json`.

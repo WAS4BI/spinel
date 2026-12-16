@@ -59,10 +59,15 @@ shots are in `test-shots/ff-*.png` after `node tests/firefox.mjs` if new ones ar
 
 ## Notes to reviewer
 
-- No build step, no minified or generated code: the package is the source, as in
-  https://github.com/WAS4BI/spinel. The Firefox zip is made by `tests/pack.mjs`, which only
-  rewrites manifest.json for Firefox, names Firefox instead of Chrome in one popup string and
-  shortens five translated names to 50 characters.
+- No build step, no minified code: the package is the source, as in
+  https://github.com/WAS4BI/spinel. The Firefox zip is made by `tests/pack.mjs`, which
+  rewrites manifest.json for Firefox, names Firefox instead of Chrome in one popup string,
+  shortens five translated names to 50 characters, adds the Firefox-only `background.js`
+  (`firefox/background.js` in the repo) and writes `early/*.css`, copies of the CSS rules in
+  content.js limited to `html:not([data-dusk])`.
+- `scripting` (Firefox only): `background.js` registers those stylesheets with
+  `scripting.registerContentScripts` for the sites that will be dark, following the user's
+  settings, so the page is styled before its first paint. It injects no scripts.
 - No network requests, no remote code, no analytics.
 - `docs-main.js` runs in the page's main world on docs.google.com only. It wraps
   CanvasRenderingContext2D.drawImage, createImageBitmap, HTMLCanvasElement.getContext and the

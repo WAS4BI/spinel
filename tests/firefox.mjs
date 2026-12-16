@@ -9,6 +9,7 @@ import firefox from "selenium-webdriver/firefox.js";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -281,25 +282,131 @@ try {
   }
 
   // ---- first paint: the style is in before the page first paints -----------------
-  // A warning, not a failure: Firefox answers the content script's storage read later
-  // than Chrome, so a fast or cached page can paint once before the style is in.
+  // Firefox answers the content script's storage read later than Chrome, so the Firefox
+  // build registers early stylesheets (firefox/background.js) that Firefox puts in at
+  // document_start. Proof on local pages (fast, then cached): a script at the top of <head>
+  // runs before the first paint and reads the root filter there, then on each of the next
+  // 30 frames. Every frame must show the final look: dark pages never white, sites set to
+  // Off (or known dark) never dark. *.localhost is loopback in Firefox, one host per case.
   if (want("flash")) {
     console.log("flash");
+    const server = createServer((req, res) => {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "max-age=3600" });
+      // known.localhost is a dark site, so content.js keeps it in its known-dark list.
+      const style = req.headers.host.startsWith("known.") ? "<style>html, body { background: #111; color: #eee; }</style>" : "";
+      res.end(`<!doctype html><html><head><script>
+        const f = () => getComputedStyle(document.documentElement).filter;
+        window.__probe = { head: f(), frames: [] };
+        let n = 0;
+        const tick = () => { window.__probe.frames.push(f()); if (++n < 30) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      </script>${style}<title>probe</title></head><body><h1>Probe</h1><p>${"Some text. ".repeat(200)}</p></body></html>`);
+    });
+    await new Promise((r) => server.listen(0, "127.0.0.1", r));
+    const port = server.address().port;
+    const DARK = "invert(0.9) hue-rotate(180deg)";
+    const INVERT = "invert(1) hue-rotate(180deg)";
+    const CASES = [
+      { name: "dark (global on)", host: "dark.localhost", settings: { enabled: true, sites: { "off.localhost": "off", "invert.localhost": "invert" } }, darkHosts: { "known.localhost": 1 }, want: DARK, dusk: "dark" },
+      { name: "site Off", host: "off.localhost", want: "none", dusk: "off" },
+      { name: "site Invert", host: "invert.localhost", want: INVERT, dusk: "invert" },
+      { name: "known dark host", host: "known.localhost", want: "none", dusk: "off" },
+      { name: "site Dark (global off)", host: "darkset.localhost", settings: { enabled: false, sites: { "darkset.localhost": "dark" } }, darkHosts: {}, want: DARK, dusk: "dark" },
+      { name: "global off", host: "plain.localhost", want: "none", dusk: "off" },
+    ];
+    // The registrations the background page keeps, read from the extension tab.
+    const registered = () => driver.executeAsyncScript("const d = arguments[arguments.length - 1]; chrome.scripting.getRegisteredContentScripts().then((r) => d(r.map((s) => ({ id: s.id, matches: s.matches, exclude: s.excludeMatches }))));");
+    const setDarkHosts = (h) => driver.executeAsyncScript("const d = arguments[arguments.length - 1]; chrome.storage.local.set({ darkHosts: arguments[0] }).then(() => d(true));", h);
+    let page = null;
+    for (const c of CASES) {
+      if (c.settings) {
+        await driver.switchTo().window(extTab);
+        await clearAll();
+        await setSettings(c.settings);
+        await setDarkHosts(c.darkHosts);
+        await sleep(800);
+        const reg = await registered();
+        results.push({ step: `registered for ${c.name}`, reg });
+        console.log("  registered", JSON.stringify(reg));
+        if (!page) {
+          await driver.switchTo().newWindow("tab");
+          page = await driver.getWindowHandle();
+        }
+        await driver.switchTo().window(page);
+      }
+      // 5 new pages, then the same 5 again from the cache.
+      let late = 0;
+      const seen = [];
+      for (let i = 0; i < 10; i++) {
+        await driver.get(`http://${c.host}:${port}/p${i % 5}`);
+        await sleep(400);
+        const p = await driver.executeScript(`return { ...window.__probe, dusk: document.documentElement.getAttribute("data-dusk"),
+          fcp: Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? -1),
+          applied: Math.round(performance.getEntriesByName("dusk-applied")[0]?.startTime ?? -1) }`);
+        const bad = [p.head, ...p.frames].filter((f) => f !== c.want);
+        if (bad.length || p.dusk !== c.dusk) late++;
+        seen.push({ head: p.head, frames: p.frames.length, bad: bad.length, dusk: p.dusk, fcp: p.fcp, contentJs: p.applied });
+      }
+      results.push({ step: `first paint: ${c.name}`, seen });
+      check(late === 0, `first paint, ${c.name}: ${10 - late}/10 loads show "${c.want}" from <head> on, every frame (content.js after first paint in ${seen.filter((s) => s.contentJs > s.fcp && s.fcp >= 0).length}/10)`);
+    }
+
+    // Live switching still belongs to content.js: a page that started with the early sheet
+    // follows the popup to Off and back, and only one filter is ever on the root.
     await driver.switchTo().window(extTab);
     await clearAll();
     await setSettings({ enabled: true, sites: {} });
-    await driver.switchTo().newWindow("tab");
-    // Each page twice: first load, then a second visit with the page cached.
-    for (const url of ["https://en.wikipedia.org/wiki/Sun", "https://en.wikipedia.org/wiki/Sun", "https://example.com/", "https://example.com/"]) {
-      await driver.get(url);
-      await sleep(800);
-      const t = await driver.executeScript(`
-        const mark = performance.getEntriesByName("dusk-applied")[0];
-        const fcp = performance.getEntriesByName("first-contentful-paint")[0];
-        return { applied: mark && Math.round(mark.startTime), fcp: fcp && Math.round(fcp.startTime) };`);
-      results.push({ step: "first paint " + url, ...t });
-      warn(t.applied !== undefined && (t.fcp === undefined || t.applied <= t.fcp), `no flash on ${url}: ${JSON.stringify(t)}`);
+    await sleep(800);
+    await driver.switchTo().window(page);
+    await driver.get(`http://live.localhost:${port}/p0`);
+    await sleep(800);
+    const rootFilter = () => driver.executeScript('return [document.documentElement.getAttribute("data-dusk"), getComputedStyle(document.documentElement).filter]');
+    const live = [await rootFilter()];
+    for (const mode of ["off", "invert", "dark"]) {
+      await driver.switchTo().window(extTab);
+      await setSettings({ sites: { "live.localhost": mode } });
+      await driver.switchTo().window(page);
+      await sleep(700);
+      live.push(await rootFilter());
     }
+    results.push({ step: "live switch after early sheet", live });
+    check(JSON.stringify(live) === JSON.stringify([["dark", DARK], ["off", "none"], ["invert", INVERT], ["dark", DARK]]), `live switch after early sheet: ${JSON.stringify(live)}`);
+
+    // Real sites: the early sheet is on the page on every load (it shows again when
+    // data-dusk is taken away), fresh and cached; content.js's own timing is reported.
+    const REAL = [
+      { url: "https://en.wikipedia.org/wiki/Sun", want: "invert(0.9)" },
+      { url: "https://example.com/", want: "invert(0.9)" },
+      { url: "https://docs.google.com/document/d/195j9eDD3ccgjQRttHhJPymLJUCOUjs-jmwTrekvdjFE/edit", want: "invert(0.93)", n: 2, wait: 3000 },
+    ];
+    await driver.switchTo().window(extTab);
+    await clearAll();
+    await setSettings({ enabled: true, sites: {} });
+    await sleep(800);
+    await driver.switchTo().window(page);
+    for (const r of REAL) {
+      const n = r.n || 10;
+      let ok = 0;
+      let lateJs = 0;
+      for (let i = 0; i < n; i++) {
+        await driver.get(r.url);
+        await sleep(r.wait || 800);
+        const t = await driver.executeScript(`
+          const mark = performance.getEntriesByName("dusk-applied")[0];
+          const fcp = performance.getEntriesByName("first-contentful-paint")[0];
+          const root = document.documentElement;
+          const dusk = root.getAttribute("data-dusk");
+          root.removeAttribute("data-dusk");
+          const early = getComputedStyle(root).filter;
+          root.setAttribute("data-dusk", dusk);
+          return { applied: mark && Math.round(mark.startTime), fcp: fcp && Math.round(fcp.startTime), dusk, early };`);
+        if (t.dusk === "dark" && t.early.startsWith(r.want)) ok++;
+        if (t.fcp !== undefined && !(t.applied <= t.fcp)) lateJs++;
+        results.push({ step: "early sheet " + r.url, ...t });
+      }
+      check(ok === n, `early sheet on ${new URL(r.url).host}: ${ok}/${n} loads (content.js alone after first paint in ${lateJs}/${n})`);
+    }
+    server.close();
   }
 
   // ---- nothing reached Windows audio ---------------------------------------------
