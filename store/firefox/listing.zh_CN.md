@@ -36,8 +36,8 @@ Google 文档、表格和幻灯片
 - 无需账号，没有广告，没有跟踪，没有网络请求。
 - 您的设置保存在 Firefox 中，仅在您使用同步功能时通过您自己的 Firefox 账户同步。
 - 除非您允许，Firefox 不会在隐私窗口中运行附加组件：如需在隐私窗口中使用 Spinel，请在“附加组件和主题”的 Spinel 页面中开启“在隐私窗口中运行”。
-- 开源：https://github.com/WAS4BI/spinel
+- 源代码：https://github.com/WAS4BI/spinel
 
 喜欢 Spinel？请我喝杯咖啡：https://ko-fi.com/K3B428Z3ZF
 
-我的另一个扩展：Peridot，可为每个标签页单独调节音量：<AMO link to SISTER>
+也有 Chrome 版：https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

@@ -36,8 +36,8 @@ PRIVAT
 - Kein Konto, keine Werbung, kein Tracking, keine Netzwerkanfragen.
 - Ihre Einstellungen bleiben in Firefox und werden nur über Ihr eigenes Firefox-Konto synchronisiert, wenn Sie Sync nutzen.
 - Firefox führt Add-ons in privaten Fenstern nur aus, wenn Sie es erlauben: Aktivieren Sie dafür „In privaten Fenstern ausführen“ auf der Seite von Spinel unter „Add-ons und Themes“.
-- Open Source: https://github.com/WAS4BI/spinel
+- Quellcode: https://github.com/WAS4BI/spinel
 
 Gefällt Ihnen Spinel? Spendieren Sie mir einen Kaffee: https://ko-fi.com/K3B428Z3ZF
 
-Eine weitere Erweiterung von mir: Peridot, Lautstärkeregelung für jeden Tab: <AMO link to SISTER>
+Auch für Chrome erhältlich: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

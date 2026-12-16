@@ -37,10 +37,12 @@ Google 文档、表格和幻灯片
 隐私
 - 无需账号，没有广告，没有跟踪，没有网络请求。
 - 您的设置随 Chrome 个人资料同步，不会发送到其他任何地方。
-- 开源：https://github.com/WAS4BI/spinel
+- 源代码：https://github.com/WAS4BI/spinel
 
 Spinel 以前叫 Dusk，是同一个扩展。
 
 喜欢 Spinel？请我喝杯咖啡：https://ko-fi.com/K3B428Z3ZF
 
 我的另一个扩展：Peridot，可为每个标签页单独调节音量：https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
+也有 Firefox 版：https://addons.mozilla.org/firefox/addon/spinel-dark-mode/

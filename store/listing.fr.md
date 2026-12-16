@@ -37,10 +37,12 @@ Idéal pour lire la nuit, pour les longues séances d’écriture et pour les ye
 CONFIDENTIALITÉ
 - Pas de compte, pas de publicité, pas de suivi, aucune requête réseau.
 - Vos réglages se synchronisent avec votre profil Chrome et ne vont nulle part ailleurs.
-- Open source : https://github.com/WAS4BI/spinel
+- Code source : https://github.com/WAS4BI/spinel
 
 Spinel s’appelait auparavant Dusk. C’est la même extension.
 
 Vous aimez Spinel ? Offrez-moi un café : https://ko-fi.com/K3B428Z3ZF
 
 Une autre extension de ma part : Peridot, le réglage du volume onglet par onglet : https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
+Également disponible pour Firefox : https://addons.mozilla.org/firefox/addon/spinel-dark-mode/

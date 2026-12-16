@@ -36,8 +36,8 @@ PRIVADO
 - Sem conta, sem anúncios, sem rastreamento, sem solicitações de rede.
 - Suas configurações ficam no Firefox e só são sincronizadas pela sua própria conta Firefox, se você usar o Sync.
 - O Firefox só executa extensões em janelas privativas se você permitir: para usar o Spinel nelas, ative “Executar em janelas privativas” na página do Spinel em Extensões e temas.
-- Código aberto: https://github.com/WAS4BI/spinel
+- Código-fonte: https://github.com/WAS4BI/spinel
 
 Gostou do Spinel? Me pague um café: https://ko-fi.com/K3B428Z3ZF
 
-Outra extensão minha: Peridot, controle de volume para cada guia: <AMO link to SISTER>
+Também disponível para Chrome: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

@@ -187,3 +187,8 @@ on its page in Add-ons and themes.
 - Full-screen video and modal dialogs are handled with CSS but weren't tested much.
 - Google Docs pictures drawn before Dark was switched on stay as drawn until Docs redraws
   them (scroll, or reload).
+
+## License
+
+All rights reserved. The code is public so you can read and review it, but no permission is
+granted to copy, modify or redistribute it. See [LICENSE](LICENSE).

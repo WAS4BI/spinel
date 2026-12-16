@@ -36,17 +36,19 @@ PRIVATE
 - No account, no ads, no tracking, no network requests.
 - Your settings are saved in Firefox and sync only through your own Firefox account, if you use Sync.
 - Firefox doesn't run add-ons in private windows unless you allow it: to use Spinel there, turn on "Run in Private Windows" on Spinel's page in Add-ons and themes.
-- Open source: https://github.com/WAS4BI/spinel
+- Source code: https://github.com/WAS4BI/spinel
 
 Like Spinel? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
-Another extension from me: Peridot, volume control for each tab: <AMO link to SISTER>
+Also available for Chrome: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
 
 ## Not language-specific
 
 **Category:** Appearance
 
 **Tags:** dark mode, google docs, accessibility
+
+<!-- When Peridot is on AMO, add back at the end of each description: "Another extension from me: Peridot, volume control for each tab: <Peridot AMO link>" (translated in each listing.<l>.md). -->
 
 **Support site:** https://github.com/WAS4BI/spinel/issues
 

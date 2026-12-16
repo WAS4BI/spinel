@@ -37,10 +37,12 @@ Gut zum Lesen am Abend, für lange Schreibsitzungen und für Augen, die von wei�
 PRIVAT
 - Kein Konto, keine Werbung, kein Tracking, keine Netzwerkanfragen.
 - Ihre Einstellungen werden mit Ihrem Chrome-Profil synchronisiert und gehen nirgendwo anders hin.
-- Open Source: https://github.com/WAS4BI/spinel
+- Quellcode: https://github.com/WAS4BI/spinel
 
 Spinel hieß früher Dusk. Es ist dieselbe Erweiterung.
 
 Gefällt Ihnen Spinel? Spendieren Sie mir einen Kaffee: https://ko-fi.com/K3B428Z3ZF
 
 Eine weitere Erweiterung von mir: Peridot, Lautstärkeregelung für jeden Tab: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
+Auch für Firefox erhältlich: https://addons.mozilla.org/firefox/addon/spinel-dark-mode/

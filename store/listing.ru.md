@@ -37,10 +37,12 @@ GOOGLE ДОКУМЕНТЫ, ТАБЛИЦЫ И ПРЕЗЕНТАЦИИ
 КОНФИДЕНЦИАЛЬНОСТЬ
 - Без аккаунта, без рекламы, без отслеживания, без сетевых запросов.
 - Настройки синхронизируются с вашим профилем Chrome и больше никуда не передаются.
-- Открытый исходный код: https://github.com/WAS4BI/spinel
+- Исходный код: https://github.com/WAS4BI/spinel
 
 Раньше Spinel назывался Dusk. Это то же самое расширение.
 
 Нравится Spinel? Угостите меня кофе: https://ko-fi.com/K3B428Z3ZF
 
 Ещё одно моё расширение: Peridot, регулировка громкости для каждой вкладки: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
+Также доступно для Firefox: https://addons.mozilla.org/firefox/addon/spinel-dark-mode/

@@ -36,8 +36,8 @@ GOOGLE ДОКУМЕНТЫ, ТАБЛИЦЫ И ПРЕЗЕНТАЦИИ
 - Без аккаунта, без рекламы, без отслеживания, без сетевых запросов.
 - Настройки хранятся в Firefox и синхронизируются только через ваш аккаунт Firefox, если вы пользуетесь синхронизацией.
 - Firefox не запускает дополнения в приватных окнах без вашего разрешения: чтобы Spinel работал и там, включите «Запуск в приватных окнах» на странице Spinel в разделе «Дополнения и темы».
-- Открытый исходный код: https://github.com/WAS4BI/spinel
+- Исходный код: https://github.com/WAS4BI/spinel
 
 Нравится Spinel? Угостите меня кофе: https://ko-fi.com/K3B428Z3ZF
 
-Ещё одно моё расширение: Peridot, регулировка громкости для каждой вкладки: <AMO link to SISTER>
+Также доступно для Chrome: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

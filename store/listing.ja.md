@@ -37,10 +37,12 @@ Google ドキュメント、スプレッドシート、スライド
 プライバシー
 - アカウント不要、広告なし、トラッキングなし、ネットワーク通信なし。
 - 設定は Chrome プロファイルと同期され、ほかの場所には送られません。
-- オープンソース: https://github.com/WAS4BI/spinel
+- ソースコード: https://github.com/WAS4BI/spinel
 
 Spinel の旧名は Dusk です。同じ拡張機能です。
 
 Spinel を気に入っていただけたら、コーヒーをおごってください: https://ko-fi.com/K3B428Z3ZF
 
 同じ作者のほかの拡張機能: Peridot（タブごとの音量調整）: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
+Firefox 版もあります: https://addons.mozilla.org/firefox/addon/spinel-dark-mode/

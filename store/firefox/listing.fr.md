@@ -36,8 +36,8 @@ CONFIDENTIALITÉ
 - Pas de compte, pas de publicité, pas de suivi, aucune requête réseau.
 - Vos réglages restent dans Firefox et ne se synchronisent qu’avec votre propre compte Firefox, si vous utilisez Sync.
 - Firefox n’exécute pas les modules dans les fenêtres de navigation privée sans votre accord : pour y utiliser Spinel, activez « Exécuter dans les fenêtres de navigation privée » sur la page de Spinel dans Extensions et thèmes.
-- Open source : https://github.com/WAS4BI/spinel
+- Code source : https://github.com/WAS4BI/spinel
 
 Vous aimez Spinel ? Offrez-moi un café : https://ko-fi.com/K3B428Z3ZF
 
-Une autre extension de ma part : Peridot, le réglage du volume onglet par onglet : <AMO link to SISTER>
+Également disponible pour Chrome : https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

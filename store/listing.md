@@ -37,13 +37,15 @@ Good for reading at night, long writing sessions, and eyes that are tired of whi
 PRIVATE
 - No account, no ads, no tracking, no network requests.
 - Your settings sync with your Chrome profile and go nowhere else.
-- Open source: https://github.com/WAS4BI/spinel
+- Source code: https://github.com/WAS4BI/spinel
 
 Spinel used to be called Dusk. It's the same extension.
 
 Like Spinel? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 Another extension from me: Peridot, volume control for each tab: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
+Also available for Firefox: https://addons.mozilla.org/firefox/addon/spinel-dark-mode/
 
 ## Screenshots (1280x800, in store/screenshots)
 
