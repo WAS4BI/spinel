@@ -67,4 +67,20 @@
     }
     return getContext.call(this, type, options);
   };
+
+  // Firefox only: Google also sets canvas.mozOpaque on Sheets' grid, and an opaque canvas
+  // gets LCD text whatever the context's alpha. Keep it off under the same setting.
+  // Chrome has no mozOpaque, so there this does nothing.
+  const mozOpaque = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, "mozOpaque");
+  if (mozOpaque && mozOpaque.set) {
+    Object.defineProperty(HTMLCanvasElement.prototype, "mozOpaque", {
+      configurable: true,
+      enumerable: mozOpaque.enumerable,
+      get: mozOpaque.get,
+      set(value) {
+        const off = document.documentElement && document.documentElement.getAttribute("data-dusk-gray-text") === "off";
+        mozOpaque.set.call(this, off ? value : false);
+      },
+    });
+  }
 })();

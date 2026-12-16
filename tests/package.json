@@ -3,5 +3,5 @@
   "private": true,
   "type": "module",
   "scripts": { "shots": "node shots.mjs" },
-  "devDependencies": { "playwright": "1.65.0" }
+  "devDependencies": { "playwright": "1.65.0", "selenium-webdriver": "4.51.0", "web-ext": "10.10.0" }
 }

@@ -144,6 +144,27 @@ node i18n.mjs             # popup and options page in each language (or e.g. `no
 `i18n.mjs` starts Chromium with `--lang=<code>`, saves `test-shots/i18n-<code>*.png` and fails
 on untranslated, empty or clipped text.
 
+## Firefox
+
+The same code runs in Firefox 128 and later. Only the package differs:
+
+```sh
+cd tests
+node pack.mjs             # dist/spinel-<version>.zip (Chrome) and dist/spinel-<version>-firefox.zip
+npx web-ext lint --source-dir ../dist/firefox
+node firefox.mjs          # real Firefox, temporary profile, headless and muted
+```
+
+`pack.mjs` writes the Firefox manifest (`options_ui` instead of `options_page`, the gecko id
+`spinel@was4bi`, which must never change, `strict_min_version` 128 for the main-world script
+and `data_collection_permissions: none`), names Firefox in the popup's note on protected pages,
+and shortens the translated names that are over AMO's 50 characters. The AMO listing texts are
+in `store/firefox/`. To try it by hand: `about:debugging` > This Firefox > Load Temporary
+Add-on, and pick `dist/firefox/manifest.json`.
+
+In Firefox, Spinel doesn't run in private windows until you turn on "Run in Private Windows"
+on its page in Add-ons and themes.
+
 ## Known gaps
 
 - Emoji typed as text are inverted with the page (they look darker); image emoji are fine.
