@@ -42,3 +42,5 @@ GOOGLE ДОКУМЕНТЫ, ТАБЛИЦЫ И ПРЕЗЕНТАЦИИ
 Раньше Spinel назывался Dusk. Это то же самое расширение.
 
 Нравится Spinel? Угостите меня кофе: https://ko-fi.com/K3B428Z3ZF
+
+Ещё одно моё расширение: Peridot, регулировка громкости для каждой вкладки: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog

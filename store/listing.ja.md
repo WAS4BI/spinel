@@ -42,3 +42,5 @@ Google ドキュメント、スプレッドシート、スライド
 Spinel の旧名は Dusk です。同じ拡張機能です。
 
 Spinel を気に入っていただけたら、コーヒーをおごってください: https://ko-fi.com/K3B428Z3ZF
+
+同じ作者のほかの拡張機能: Peridot（タブごとの音量調整）: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog

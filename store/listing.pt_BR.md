@@ -42,3 +42,5 @@ PRIVADO
 O Spinel se chamava Dusk. É a mesma extensão.
 
 Gostou do Spinel? Me pague um café: https://ko-fi.com/K3B428Z3ZF
+
+Outra extensão minha: Peridot, controle de volume para cada guia: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog

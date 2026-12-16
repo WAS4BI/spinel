@@ -42,3 +42,5 @@ CONFIDENTIALITÉ
 Spinel s’appelait auparavant Dusk. C’est la même extension.
 
 Vous aimez Spinel ? Offrez-moi un café : https://ko-fi.com/K3B428Z3ZF
+
+Une autre extension de ma part : Peridot, le réglage du volume onglet par onglet : https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog

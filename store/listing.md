@@ -43,6 +43,8 @@ Spinel used to be called Dusk. It's the same extension.
 
 Like Spinel? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
+Another extension from me: Peridot, volume control for each tab: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
+
 ## Screenshots (1280x800, in store/screenshots)
 
 1. `1-docs-dark.png`: Google Docs dark with an image in the document.

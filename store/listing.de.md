@@ -42,3 +42,5 @@ PRIVAT
 Spinel hieß früher Dusk. Es ist dieselbe Erweiterung.
 
 Gefällt Ihnen Spinel? Spendieren Sie mir einen Kaffee: https://ko-fi.com/K3B428Z3ZF
+
+Eine weitere Erweiterung von mir: Peridot, Lautstärkeregelung für jeden Tab: https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog

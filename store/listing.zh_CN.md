@@ -42,3 +42,5 @@ Google 文档、表格和幻灯片
 Spinel 以前叫 Dusk，是同一个扩展。
 
 喜欢 Spinel？请我喝杯咖啡：https://ko-fi.com/K3B428Z3ZF
+
+我的另一个扩展：Peridot，可为每个标签页单独调节音量：https://chromewebstore.google.com/detail/peridot-volume-control-pe/fdololcioabnicdkbnfpecplojebdjog
